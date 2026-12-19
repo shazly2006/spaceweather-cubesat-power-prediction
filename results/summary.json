@@ -1,0 +1,1821 @@
+{
+ "cycle": {
+  "period_min": 89.99074074074075,
+  "on_min": 45.00694444444444,
+  "off_min": 44.99303944315545,
+  "n_cycles": 432
+ },
+ "data": {
+  "rows_5min": 7775,
+  "sentinel_cells": 16156,
+  "weather_rows_unstamped": 868,
+  "n_weather_vars": 22,
+  "dropped_cols": [
+   "E_8",
+   "E4_0"
+  ],
+  "nan_cells_after": 74
+ },
+ "storm": {
+  "start": "2024-05-10 18:55:00+00:00",
+  "end": "2024-05-12 17:20:00+00:00",
+  "sym_min": -497.0,
+  "sym_min_time": "2024-05-11 02:15:00+00:00",
+  "n_le_50": 2135,
+  "n_le_100": 580,
+  "n_window": 558
+ },
+ "split": {
+  "cutoff": "2024-05-22 14:20:00+00:00",
+  "n_train": 6124,
+  "n_test": 1555
+ },
+ "features": {
+  "n_total": 59,
+  "groups": {
+   "orbit": 1,
+   "orbit_fourier": 17,
+   "daily": 2,
+   "ar_lags": 6,
+   "ar_roll": 4,
+   "wx": 22,
+   "wx_roll": 7
+  },
+  "mi_orbit": 0.9017627792752823,
+  "mi_wx_max": 0.04035105544824713,
+  "mi_wx_mean": 0.0075048369949878785,
+  "mi_null_p95": 0.04765499370910029
+ },
+ "feature_cv": {
+  "A  orbit phase only": {
+   "n_features": 1.0,
+   "rmse_mean": 0.16633,
+   "rmse_sd": 0.00255,
+   "seconds": 0.51919,
+   "rmse_se": 0.00114
+  },
+  "B  orbit + AR (lags, rolling)": {
+   "n_features": 11.0,
+   "rmse_mean": 0.1771,
+   "rmse_sd": 0.00275,
+   "seconds": 0.74184,
+   "rmse_se": 0.00123
+  },
+  "C  AR only (no clock)": {
+   "n_features": 10.0,
+   "rmse_mean": 0.18517,
+   "rmse_sd": 0.00275,
+   "seconds": 0.75066,
+   "rmse_se": 0.00123
+  },
+  "D  weather only (22 + rolling)": {
+   "n_features": 29.0,
+   "rmse_mean": 2.27316,
+   "rmse_sd": 0.07659,
+   "seconds": 1.02804,
+   "rmse_se": 0.03425
+  },
+  "E  orbit + weather (all)": {
+   "n_features": 30.0,
+   "rmse_mean": 0.17836,
+   "rmse_sd": 0.00623,
+   "seconds": 1.00165,
+   "rmse_se": 0.00278
+  },
+  "F  orbit + AR + weather (all)": {
+   "n_features": 40.0,
+   "rmse_mean": 0.17662,
+   "rmse_sd": 0.00356,
+   "seconds": 1.11289,
+   "rmse_se": 0.00159
+  },
+  "G  orbit + AR + weather pruned (|rho|<0.9)": {
+   "n_features": 28.0,
+   "rmse_mean": 0.17941,
+   "rmse_sd": 0.00348,
+   "seconds": 1.02314,
+   "rmse_se": 0.00156
+  },
+  "H  F with in-fold top-10 MI": {
+   "n_features": 10.0,
+   "rmse_mean": 0.17618,
+   "rmse_sd": 0.00274,
+   "seconds": 3.33547,
+   "rmse_se": 0.00122
+  },
+  "I  F with in-fold medoid pruning": {
+   "n_features": 32.8,
+   "rmse_mean": 0.17666,
+   "rmse_sd": 0.00319,
+   "seconds": 1.22343,
+   "rmse_se": 0.00143
+  },
+  "J  orbit + daily + AR (original-style clock)": {
+   "n_features": 13.0,
+   "rmse_mean": 0.17757,
+   "rmse_sd": 0.00185,
+   "seconds": 0.71908,
+   "rmse_se": 0.00083
+  }
+ },
+ "feature_cv_choice": "A  orbit phase only",
+ "cost": {
+  "Orbit-phase profile (lookup)": {
+   "train (s)": 0.0,
+   "predict 1 row (ms)": 0.002,
+   "size (KB)": 0.1406,
+   "comparisons or multiply-adds / prediction (upper bound)": 1
+  },
+  "Ridge (Fourier + AR)": {
+   "train (s)": 0.0145,
+   "predict 1 row (ms)": 1.0331,
+   "size (KB)": 2.5498,
+   "comparisons or multiply-adds / prediction (upper bound)": 28
+  },
+  "Random forest (100 trees)": {
+   "train (s)": 1.5158,
+   "predict 1 row (ms)": 6.1195,
+   "size (KB)": 2334.584,
+   "comparisons or multiply-adds / prediction (upper bound)": 1200
+  },
+  "HistGradientBoosting (150 it.)": {
+   "train (s)": 0.1391,
+   "predict 1 row (ms)": 1.6601,
+   "size (KB)": 275.6553,
+   "comparisons or multiply-adds / prediction (upper bound)": 1178
+  }
+ },
+ "hyperparams": {
+  "ridge": {
+   "alpha": 0.1
+  },
+  "rf": {
+   "max_depth": 6,
+   "min_samples_leaf": 20
+  },
+  "hgb": {
+   "learning_rate": 0.05,
+   "max_iter": 100,
+   "max_leaf_nodes": 7
+  }
+ },
+ "test_metrics": [
+  {
+   "Task": "Advanced + weather",
+   "Model": "Ridge (Fourier + AR + weather)",
+   "MAE": 0.09389,
+   "RMSE": 0.16575,
+   "R2": 0.99411,
+   "P95_abs_err": 0.37503,
+   "RMSE / noise floor": 1.67006
+  },
+  {
+   "Task": "Advanced + weather",
+   "Model": "Random forest (orbit + AR + weather)",
+   "MAE": 0.09066,
+   "RMSE": 0.16906,
+   "R2": 0.99387,
+   "P95_abs_err": 0.39106,
+   "RMSE / noise floor": 1.70341
+  },
+  {
+   "Task": "Advanced + weather",
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "MAE": 0.09784,
+   "RMSE": 0.1723,
+   "R2": 0.99364,
+   "P95_abs_err": 0.40175,
+   "RMSE / noise floor": 1.736
+  },
+  {
+   "Task": "Advanced, strict one-step",
+   "Model": "Ridge (Fourier phase + AR)",
+   "MAE": 0.09171,
+   "RMSE": 0.16549,
+   "R2": 0.99413,
+   "P95_abs_err": 0.37129,
+   "RMSE / noise floor": 1.66736
+  },
+  {
+   "Task": "Advanced, strict one-step",
+   "Model": "Random forest (orbit + AR)",
+   "MAE": 0.0899,
+   "RMSE": 0.16679,
+   "R2": 0.99404,
+   "P95_abs_err": 0.38011,
+   "RMSE / noise floor": 1.68048
+  },
+  {
+   "Task": "Advanced, strict one-step",
+   "Model": "Gradient boosting (orbit only)",
+   "MAE": 0.09668,
+   "RMSE": 0.16736,
+   "R2": 0.994,
+   "P95_abs_err": 0.36876,
+   "RMSE / noise floor": 1.68619
+  },
+  {
+   "Task": "Advanced, strict one-step",
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09692,
+   "RMSE": 0.16881,
+   "R2": 0.99389,
+   "P95_abs_err": 0.38627,
+   "RMSE / noise floor": 1.70083
+  },
+  {
+   "Task": "Baseline",
+   "Model": "Time-of-day profile (288 slots)",
+   "MAE": 0.09304,
+   "RMSE": 0.17126,
+   "R2": 0.99371,
+   "P95_abs_err": 0.38169,
+   "RMSE / noise floor": 1.7255
+  },
+  {
+   "Task": "Baseline",
+   "Model": "Seasonal naive (90 min ago)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651,
+   "RMSE / noise floor": 2.55947
+  },
+  {
+   "Task": "Baseline",
+   "Model": "Seasonal naive (24 h ago)",
+   "MAE": 0.12798,
+   "RMSE": 0.2555,
+   "R2": 0.98601,
+   "P95_abs_err": 0.70087,
+   "RMSE / noise floor": 2.57427
+  },
+  {
+   "Task": "Baseline",
+   "Model": "Persistence (5 min ago)",
+   "MAE": 0.55599,
+   "RMSE": 1.30336,
+   "R2": 0.63595,
+   "P95_abs_err": 3.64412,
+   "RMSE / noise floor": 13.13195
+  },
+  {
+   "Task": "Baseline",
+   "Model": "Training mean",
+   "MAE": 2.14495,
+   "RMSE": 2.16018,
+   "R2": -3e-05,
+   "P95_abs_err": 2.38686,
+   "RMSE / noise floor": 21.76489
+  },
+  {
+   "Task": "Diagnostic",
+   "Model": "Noise floor (true on/off share x mean active power)",
+   "MAE": 0.057,
+   "RMSE": 0.09925,
+   "R2": 0.99789,
+   "P95_abs_err": 0.23259,
+   "RMSE / noise floor": 1.0
+  },
+  {
+   "Task": "Earlier one-step setup",
+   "Model": "Random forest + time/lag (concurrent weather)",
+   "MAE": 0.09187,
+   "RMSE": 0.17016,
+   "R2": 0.9938,
+   "P95_abs_err": 0.40081,
+   "RMSE / noise floor": 1.71443
+  },
+  {
+   "Task": "Earlier one-step setup",
+   "Model": "Gradient boosting + time/lag (concurrent weather)",
+   "MAE": 0.09418,
+   "RMSE": 0.17151,
+   "R2": 0.9937,
+   "P95_abs_err": 0.40294,
+   "RMSE / noise floor": 1.72802
+  },
+  {
+   "Task": "Earlier one-step setup",
+   "Model": "Linear regression + time/lag (concurrent weather)",
+   "MAE": 0.70847,
+   "RMSE": 0.93976,
+   "R2": 0.81074,
+   "P95_abs_err": 1.78379,
+   "RMSE / noise floor": 9.46858
+  },
+  {
+   "Task": "Reference",
+   "Model": "Orbit-phase profile (18 slots)",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387,
+   "RMSE / noise floor": 1.6821
+  },
+  {
+   "Task": "Weather-only (concurrent)",
+   "Model": "Linear regression, weather only",
+   "MAE": 2.14599,
+   "RMSE": 2.16183,
+   "R2": -0.00155,
+   "P95_abs_err": 2.39158,
+   "RMSE / noise floor": 21.78147
+  },
+  {
+   "Task": "Weather-only (concurrent)",
+   "Model": "Random forest, weather only",
+   "MAE": 2.14194,
+   "RMSE": 2.16381,
+   "R2": -0.00338,
+   "P95_abs_err": 2.53781,
+   "RMSE / noise floor": 21.80139
+  },
+  {
+   "Task": "Weather-only (concurrent)",
+   "Model": "Gradient boosting, weather only",
+   "MAE": 2.14212,
+   "RMSE": 2.18869,
+   "R2": -0.0266,
+   "P95_abs_err": 2.85043,
+   "RMSE / noise floor": 22.05213
+  }
+ ],
+ "energy": {
+  "Seasonal naive (90 min ago)": {
+   "mean error (Wh/orbit)": 0.00243,
+   "mean |error| (Wh/orbit)": 0.06871,
+   "|error| as % of orbit energy": 2.06904,
+   "worst orbit (Wh)": 0.21442
+  },
+  "Orbit-phase profile (18 slots)": {
+   "mean error (Wh/orbit)": 0.0015,
+   "mean |error| (Wh/orbit)": 0.04964,
+   "|error| as % of orbit energy": 1.49491,
+   "worst orbit (Wh)": 0.12379
+  },
+  "Ridge (Fourier phase + AR)": {
+   "mean error (Wh/orbit)": 0.00139,
+   "mean |error| (Wh/orbit)": 0.04782,
+   "|error| as % of orbit energy": 1.44013,
+   "worst orbit (Wh)": 0.1219
+  },
+  "Random forest (orbit + AR)": {
+   "mean error (Wh/orbit)": 0.00127,
+   "mean |error| (Wh/orbit)": 0.04766,
+   "|error| as % of orbit energy": 1.43514,
+   "worst orbit (Wh)": 0.12738
+  },
+  "Gradient boosting (orbit + AR)": {
+   "mean error (Wh/orbit)": 0.00022,
+   "mean |error| (Wh/orbit)": 0.04847,
+   "|error| as % of orbit energy": 1.45966,
+   "worst orbit (Wh)": 0.1331
+  },
+  "Gradient boosting (orbit + AR + weather)": {
+   "mean error (Wh/orbit)": -0.00129,
+   "mean |error| (Wh/orbit)": 0.04947,
+   "|error| as % of orbit energy": 1.48967,
+   "worst orbit (Wh)": 0.13137
+  },
+  "Gradient boosting, weather only": {
+   "mean error (Wh/orbit)": -0.04741,
+   "mean |error| (Wh/orbit)": 0.25274,
+   "|error| as % of orbit energy": 7.61101,
+   "worst orbit (Wh)": 0.95076
+  },
+  "mean_orbit_wh": 3.3206681929211777
+ },
+ "horizon": [
+  {
+   "horizon_min": 5,
+   "Model": "Persistence",
+   "MAE": 0.55599,
+   "RMSE": 1.30336,
+   "R2": 0.63595,
+   "P95_abs_err": 3.64412
+  },
+  {
+   "horizon_min": 5,
+   "Model": "Seasonal naive (90 min)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 5,
+   "Model": "Orbit-phase profile",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387
+  },
+  {
+   "horizon_min": 5,
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09692,
+   "RMSE": 0.16881,
+   "R2": 0.99389,
+   "P95_abs_err": 0.38627
+  },
+  {
+   "horizon_min": 5,
+   "Model": "Gradient boosting (+ weather)",
+   "MAE": 0.09784,
+   "RMSE": 0.1723,
+   "R2": 0.99364,
+   "P95_abs_err": 0.40175
+  },
+  {
+   "horizon_min": 15,
+   "Model": "Persistence",
+   "MAE": 1.52239,
+   "RMSE": 2.46137,
+   "R2": -0.29833,
+   "P95_abs_err": 4.54771
+  },
+  {
+   "horizon_min": 15,
+   "Model": "Seasonal naive (90 min)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 15,
+   "Model": "Orbit-phase profile",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387
+  },
+  {
+   "horizon_min": 15,
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09688,
+   "RMSE": 0.16955,
+   "R2": 0.99384,
+   "P95_abs_err": 0.38548
+  },
+  {
+   "horizon_min": 15,
+   "Model": "Gradient boosting (+ weather)",
+   "MAE": 0.09795,
+   "RMSE": 0.17099,
+   "R2": 0.99373,
+   "P95_abs_err": 0.38416
+  },
+  {
+   "horizon_min": 30,
+   "Model": "Persistence",
+   "MAE": 2.97335,
+   "RMSE": 3.55143,
+   "R2": -1.70295,
+   "P95_abs_err": 4.62453
+  },
+  {
+   "horizon_min": 30,
+   "Model": "Seasonal naive (90 min)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 30,
+   "Model": "Orbit-phase profile",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387
+  },
+  {
+   "horizon_min": 30,
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09631,
+   "RMSE": 0.16854,
+   "R2": 0.99391,
+   "P95_abs_err": 0.37579
+  },
+  {
+   "horizon_min": 30,
+   "Model": "Gradient boosting (+ weather)",
+   "MAE": 0.0964,
+   "RMSE": 0.16817,
+   "R2": 0.99394,
+   "P95_abs_err": 0.37213
+  },
+  {
+   "horizon_min": 60,
+   "Model": "Persistence",
+   "MAE": 2.9725,
+   "RMSE": 3.55096,
+   "R2": -1.70224,
+   "P95_abs_err": 4.62241
+  },
+  {
+   "horizon_min": 60,
+   "Model": "Seasonal naive (90 min)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 60,
+   "Model": "Orbit-phase profile",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387
+  },
+  {
+   "horizon_min": 60,
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09748,
+   "RMSE": 0.16966,
+   "R2": 0.99383,
+   "P95_abs_err": 0.38102
+  },
+  {
+   "horizon_min": 60,
+   "Model": "Gradient boosting (+ weather)",
+   "MAE": 0.09742,
+   "RMSE": 0.16972,
+   "R2": 0.99383,
+   "P95_abs_err": 0.38428
+  },
+  {
+   "horizon_min": 90,
+   "Model": "Persistence",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 90,
+   "Model": "Seasonal naive (90 min)",
+   "MAE": 0.1266,
+   "RMSE": 0.25403,
+   "R2": 0.98617,
+   "P95_abs_err": 0.7651
+  },
+  {
+   "horizon_min": 90,
+   "Model": "Orbit-phase profile",
+   "MAE": 0.09084,
+   "RMSE": 0.16695,
+   "R2": 0.99403,
+   "P95_abs_err": 0.37387
+  },
+  {
+   "horizon_min": 90,
+   "Model": "Gradient boosting (orbit + AR)",
+   "MAE": 0.09818,
+   "RMSE": 0.17128,
+   "R2": 0.99371,
+   "P95_abs_err": 0.37953
+  },
+  {
+   "horizon_min": 90,
+   "Model": "Gradient boosting (+ weather)",
+   "MAE": 0.09679,
+   "RMSE": 0.16832,
+   "R2": 0.99393,
+   "P95_abs_err": 0.3778
+  }
+ ],
+ "residuals": {
+  "mean": -0.000702569626758411,
+  "std": 0.1670016210047597,
+  "lag1": -0.024124834853595012,
+  "share_sq_err_transitions": 0.6828803287526458
+ },
+ "storm_holdout": [
+  {
+   "Model": "Orbit-phase profile",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.09363,
+   "RMSE": 0.17013,
+   "R2": 0.9938,
+   "P95_abs_err": 0.3573
+  },
+  {
+   "Model": "Orbit-phase profile",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.09268,
+   "RMSE": 0.16583,
+   "R2": 0.99413,
+   "P95_abs_err": 0.35192
+  },
+  {
+   "Model": "Orbit-phase profile",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.09166,
+   "RMSE": 0.16649,
+   "R2": 0.99406,
+   "P95_abs_err": 0.36746
+  },
+  {
+   "Model": "Persistence",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.5577,
+   "RMSE": 1.3191,
+   "R2": 0.6274,
+   "P95_abs_err": 3.68006
+  },
+  {
+   "Model": "Persistence",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.56542,
+   "RMSE": 1.3152,
+   "R2": 0.63091,
+   "P95_abs_err": 3.65159
+  },
+  {
+   "Model": "Persistence",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.55713,
+   "RMSE": 1.30621,
+   "R2": 0.63407,
+   "P95_abs_err": 3.66373
+  },
+  {
+   "Model": "Seasonal naive (90 min)",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.12013,
+   "RMSE": 0.23569,
+   "R2": 0.9881,
+   "P95_abs_err": 0.50681
+  },
+  {
+   "Model": "Seasonal naive (90 min)",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.12021,
+   "RMSE": 0.23209,
+   "R2": 0.98851,
+   "P95_abs_err": 0.50977
+  },
+  {
+   "Model": "Seasonal naive (90 min)",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.12575,
+   "RMSE": 0.25135,
+   "R2": 0.98645,
+   "P95_abs_err": 0.72378
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR)",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.10097,
+   "RMSE": 0.17446,
+   "R2": 0.99348,
+   "P95_abs_err": 0.36371
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR)",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.10048,
+   "RMSE": 0.17162,
+   "R2": 0.99372,
+   "P95_abs_err": 0.40152
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR)",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.09744,
+   "RMSE": 0.16713,
+   "R2": 0.99401,
+   "P95_abs_err": 0.39512
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.10365,
+   "RMSE": 0.17819,
+   "R2": 0.9932,
+   "P95_abs_err": 0.41804
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.10146,
+   "RMSE": 0.17288,
+   "R2": 0.99362,
+   "P95_abs_err": 0.40349
+  },
+  {
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.09835,
+   "RMSE": 0.17027,
+   "R2": 0.99378,
+   "P95_abs_err": 0.3922
+  },
+  {
+   "Model": "Random forest (orbit + AR + weather)",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 0.09362,
+   "RMSE": 0.17252,
+   "R2": 0.99363,
+   "P95_abs_err": 0.35037
+  },
+  {
+   "Model": "Random forest (orbit + AR + weather)",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 0.09306,
+   "RMSE": 0.16827,
+   "R2": 0.99396,
+   "P95_abs_err": 0.35539
+  },
+  {
+   "Model": "Random forest (orbit + AR + weather)",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 0.09134,
+   "RMSE": 0.16749,
+   "R2": 0.99398,
+   "P95_abs_err": 0.38533
+  },
+  {
+   "Model": "Gradient boosting, weather only",
+   "Condition": "storm window",
+   "n bins": 558,
+   "MAE": 2.11545,
+   "RMSE": 2.29629,
+   "R2": -0.12911,
+   "P95_abs_err": 3.64155
+  },
+  {
+   "Model": "Gradient boosting, weather only",
+   "Condition": "disturbed, outside storm window",
+   "n bins": 1348,
+   "MAE": 2.17618,
+   "RMSE": 2.33711,
+   "R2": -0.16548,
+   "P95_abs_err": 3.57012
+  },
+  {
+   "Model": "Gradient boosting, weather only",
+   "Condition": "quiet",
+   "n bins": 3073,
+   "MAE": 2.16892,
+   "RMSE": 2.31045,
+   "R2": -0.14488,
+   "P95_abs_err": 3.4748
+  }
+ ],
+ "stats": [
+  {
+   "ID": "C1",
+   "A": "Orbit-phase profile (18 slots)",
+   "B": "Persistence (5 min ago)",
+   "dMAE (A-B), W": -0.465151,
+   "CI low": -0.47001,
+   "CI high": -0.459445,
+   "RMSE ratio A/B": 0.128092,
+   "ratio CI low": 0.12365,
+   "ratio CI high": 0.13251,
+   "Wilcoxon p": 0.0,
+   "DM p": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Verdict": "A better (practical)",
+   "Statistically significant (Holm 5%)": "yes"
+  },
+  {
+   "ID": "C2",
+   "A": "Orbit-phase profile (18 slots)",
+   "B": "Seasonal naive (90 min ago)",
+   "dMAE (A-B), W": -0.035763,
+   "CI low": -0.042997,
+   "CI high": -0.028449,
+   "RMSE ratio A/B": 0.657206,
+   "ratio CI low": 0.621272,
+   "ratio CI high": 0.696042,
+   "Wilcoxon p": 0.0,
+   "DM p": 0.0,
+   "Wilcoxon p (Holm)": 0.0,
+   "DM p (Holm)": 0.0,
+   "Verdict": "A better (practical)",
+   "Statistically significant (Holm 5%)": "yes"
+  },
+  {
+   "ID": "C3",
+   "A": "Gradient boosting (orbit + AR)",
+   "B": "Orbit-phase profile (18 slots)",
+   "dMAE (A-B), W": 0.006083,
+   "CI low": 0.004717,
+   "CI high": 0.007477,
+   "RMSE ratio A/B": 1.011137,
+   "ratio CI low": 0.991692,
+   "ratio CI high": 1.030261,
+   "Wilcoxon p": 0.0,
+   "DM p": 0.259657,
+   "Wilcoxon p (Holm)": 0.0,
+   "DM p (Holm)": 0.519314,
+   "Verdict": "equivalent (within 0.01 W)",
+   "Statistically significant (Holm 5%)": "yes"
+  },
+  {
+   "ID": "C4",
+   "A": "Random forest (orbit + AR)",
+   "B": "Orbit-phase profile (18 slots)",
+   "dMAE (A-B), W": -0.000938,
+   "CI low": -0.002232,
+   "CI high": 0.000413,
+   "RMSE ratio A/B": 0.999038,
+   "ratio CI low": 0.981031,
+   "ratio CI high": 1.016458,
+   "Wilcoxon p": 0.095463,
+   "DM p": 0.916554,
+   "Wilcoxon p (Holm)": 0.38185,
+   "DM p (Holm)": 0.916554,
+   "Verdict": "equivalent (within 0.01 W)",
+   "Statistically significant (Holm 5%)": "no"
+  },
+  {
+   "ID": "C5",
+   "A": "Ridge (Fourier phase + AR)",
+   "B": "Orbit-phase profile (18 slots)",
+   "dMAE (A-B), W": 0.000872,
+   "CI low": 0.000364,
+   "CI high": 0.001383,
+   "RMSE ratio A/B": 0.991242,
+   "ratio CI low": 0.985413,
+   "ratio CI high": 0.996827,
+   "Wilcoxon p": 0.003304,
+   "DM p": 0.002718,
+   "Wilcoxon p (Holm)": 0.016518,
+   "DM p (Holm)": 0.01631,
+   "Verdict": "equivalent (within 0.01 W)",
+   "Statistically significant (Holm 5%)": "yes"
+  },
+  {
+   "ID": "C6",
+   "A": "Gradient boosting (orbit + AR + weather)",
+   "B": "Gradient boosting (orbit + AR)",
+   "dMAE (A-B), W": 0.000916,
+   "CI low": -0.000199,
+   "CI high": 0.002087,
+   "RMSE ratio A/B": 1.020677,
+   "ratio CI low": 1.003176,
+   "ratio CI high": 1.03816,
+   "Wilcoxon p": 0.268556,
+   "DM p": 0.014367,
+   "Wilcoxon p (Holm)": 0.805667,
+   "DM p (Holm)": 0.071833,
+   "Verdict": "equivalent (within 0.01 W)",
+   "Statistically significant (Holm 5%)": "no"
+  },
+  {
+   "ID": "C7",
+   "A": "Random forest (orbit + AR + weather)",
+   "B": "Random forest (orbit + AR)",
+   "dMAE (A-B), W": 0.000761,
+   "CI low": -0.00034,
+   "CI high": 0.001896,
+   "RMSE ratio A/B": 1.013645,
+   "ratio CI low": 0.997745,
+   "ratio CI high": 1.030171,
+   "Wilcoxon p": 0.360928,
+   "DM p": 0.092781,
+   "Wilcoxon p (Holm)": 0.805667,
+   "DM p (Holm)": 0.278342,
+   "Verdict": "equivalent (within 0.01 W)",
+   "Statistically significant (Holm 5%)": "no"
+  },
+  {
+   "ID": "C8",
+   "A": "Gradient boosting, weather only",
+   "B": "Training mean",
+   "dMAE (A-B), W": -0.002829,
+   "CI low": -0.031714,
+   "CI high": 0.025429,
+   "RMSE ratio A/B": 1.013197,
+   "ratio CI low": 0.999668,
+   "ratio CI high": 1.026512,
+   "Wilcoxon p": 0.959811,
+   "DM p": 0.032568,
+   "Wilcoxon p (Holm)": 0.959811,
+   "DM p (Holm)": 0.13027,
+   "Verdict": "inconclusive",
+   "Statistically significant (Holm 5%)": "no"
+  }
+ ],
+ "metric_ci": {
+  "Training mean": {
+   "MAE": "2.1450 [2.1376, 2.1524]",
+   "RMSE": "2.1602 [2.1538, 2.1667]",
+   "R2": "-0.0000 [-0.0002, 0.0001]"
+  },
+  "Persistence (5 min ago)": {
+   "MAE": "0.5560 [0.5491, 0.5616]",
+   "RMSE": "1.3034 [1.2851, 1.3224]",
+   "R2": "0.6360 [0.6267, 0.6449]"
+  },
+  "Seasonal naive (90 min ago)": {
+   "MAE": "0.1266 [0.1193, 0.1339]",
+   "RMSE": "0.2540 [0.2407, 0.2668]",
+   "R2": "0.9862 [0.9847, 0.9876]"
+  },
+  "Orbit-phase profile (18 slots)": {
+   "MAE": "0.0908 [0.0873, 0.0945]",
+   "RMSE": "0.1669 [0.1599, 0.1742]",
+   "R2": "0.9940 [0.9935, 0.9945]"
+  },
+  "Ridge (Fourier phase + AR)": {
+   "MAE": "0.0917 [0.0880, 0.0955]",
+   "RMSE": "0.1655 [0.1583, 0.1728]",
+   "R2": "0.9941 [0.9936, 0.9946]"
+  },
+  "Random forest (orbit + AR)": {
+   "MAE": "0.0899 [0.0859, 0.0939]",
+   "RMSE": "0.1668 [0.1588, 0.1749]",
+   "R2": "0.9940 [0.9935, 0.9946]"
+  },
+  "Gradient boosting (orbit + AR)": {
+   "MAE": "0.0969 [0.0930, 0.1009]",
+   "RMSE": "0.1688 [0.1606, 0.1774]",
+   "R2": "0.9939 [0.9933, 0.9945]"
+  },
+  "Gradient boosting (orbit + AR + weather)": {
+   "MAE": "0.0978 [0.0937, 0.1020]",
+   "RMSE": "0.1723 [0.1635, 0.1813]",
+   "R2": "0.9936 [0.9930, 0.9942]"
+  },
+  "Gradient boosting, weather only": {
+   "MAE": "2.1421 [2.1116, 2.1712]",
+   "RMSE": "2.1887 [2.1585, 2.2182]",
+   "R2": "-0.0266 [-0.0537, 0.0006]"
+  }
+ },
+ "folds": [
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Orbit-phase profile",
+   "RMSE": 0.16599,
+   "MAE": 0.09225
+  },
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Persistence",
+   "RMSE": 1.30317,
+   "MAE": 0.55561
+  },
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Gradient boosting (orbit only)",
+   "RMSE": 0.16578,
+   "MAE": 0.09724
+  },
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Gradient boosting (orbit + AR)",
+   "RMSE": 0.16942,
+   "MAE": 0.09886
+  },
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "RMSE": 0.17023,
+   "MAE": 0.09867
+  },
+  {
+   "fold": 1,
+   "test window": "08 May - 11 May",
+   "train bins": 1884,
+   "Model": "Gradient boosting, weather only",
+   "RMSE": 2.2879,
+   "MAE": 2.151
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Orbit-phase profile",
+   "RMSE": 0.16714,
+   "MAE": 0.0923
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Persistence",
+   "RMSE": 1.3144,
+   "MAE": 0.55854
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Gradient boosting (orbit only)",
+   "RMSE": 0.16769,
+   "MAE": 0.09764
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Gradient boosting (orbit + AR)",
+   "RMSE": 0.16896,
+   "MAE": 0.09768
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "RMSE": 0.17309,
+   "MAE": 0.10033
+  },
+  {
+   "fold": 2,
+   "test window": "11 May - 15 May",
+   "train bins": 3035,
+   "Model": "Gradient boosting, weather only",
+   "RMSE": 2.24224,
+   "MAE": 2.1265
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Orbit-phase profile",
+   "RMSE": 0.16218,
+   "MAE": 0.08967
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Persistence",
+   "RMSE": 1.31028,
+   "MAE": 0.55826
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Gradient boosting (orbit only)",
+   "RMSE": 0.16298,
+   "MAE": 0.09568
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Gradient boosting (orbit + AR)",
+   "RMSE": 0.17003,
+   "MAE": 0.09846
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "RMSE": 0.16893,
+   "MAE": 0.09721
+  },
+  {
+   "fold": 3,
+   "test window": "15 May - 19 May",
+   "train bins": 4187,
+   "Model": "Gradient boosting, weather only",
+   "RMSE": 2.20878,
+   "MAE": 2.15795
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Orbit-phase profile",
+   "RMSE": 0.17007,
+   "MAE": 0.09468
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Persistence",
+   "RMSE": 1.31024,
+   "MAE": 0.56396
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Gradient boosting (orbit only)",
+   "RMSE": 0.17065,
+   "MAE": 0.10041
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Gradient boosting (orbit + AR)",
+   "RMSE": 0.17498,
+   "MAE": 0.1017
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "RMSE": 0.17513,
+   "MAE": 0.10263
+  },
+  {
+   "fold": 4,
+   "test window": "19 May - 23 May",
+   "train bins": 5339,
+   "Model": "Gradient boosting, weather only",
+   "RMSE": 2.21467,
+   "MAE": 2.16845
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Orbit-phase profile",
+   "RMSE": 0.16755,
+   "MAE": 0.09226
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Persistence",
+   "RMSE": 1.30534,
+   "MAE": 0.55854
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Gradient boosting (orbit only)",
+   "RMSE": 0.16786,
+   "MAE": 0.0981
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Gradient boosting (orbit + AR)",
+   "RMSE": 0.16998,
+   "MAE": 0.09909
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Gradient boosting (orbit + AR + weather)",
+   "RMSE": 0.17204,
+   "MAE": 0.09976
+  },
+  {
+   "fold": 5,
+   "test window": "23 May - 27 May",
+   "train bins": 6491,
+   "Model": "Gradient boosting, weather only",
+   "RMSE": 2.20705,
+   "MAE": 2.15363
+  }
+ ],
+ "storm_ratio": {
+  "Orbit-phase profile": {
+   "RMSE storm / RMSE quiet": 1.02184,
+   "CI low": 0.93066,
+   "CI high": 1.11252,
+   "bootstrap P(ratio <= 1)": 0.3186
+  },
+  "Gradient boosting (orbit + AR)": {
+   "RMSE storm / RMSE quiet": 1.04385,
+   "CI low": 0.94307,
+   "CI high": 1.14148,
+   "bootstrap P(ratio <= 1)": 0.1926
+  },
+  "Gradient boosting (orbit + AR + weather)": {
+   "RMSE storm / RMSE quiet": 1.0465,
+   "CI low": 0.96041,
+   "CI high": 1.1323,
+   "bootstrap P(ratio <= 1)": 0.137
+  },
+  "Random forest (orbit + AR + weather)": {
+   "RMSE storm / RMSE quiet": 1.03001,
+   "CI low": 0.93399,
+   "CI high": 1.12445,
+   "bootstrap P(ratio <= 1)": 0.2682
+  }
+ },
+ "daily": {
+  "trend": {
+   "Panel 1": [
+    -0.09698465558204063,
+    -0.42244994704985933,
+    0.2284806358857781,
+    0.5449465899085681
+   ],
+   "Panel 2": [
+    0.18959976955550234,
+    -0.12541735420276953,
+    0.5046168933137742,
+    0.22664233981992352
+   ]
+  },
+  "sd_daily_p1": 0.00631861892731815,
+  "sd_expected_p1": 0.009061908553220645,
+  "mean_p1": 2.4040160135175808,
+  "mean_p2": 2.024522182930629,
+  "kw_p": 0.9848939251957911
+ },
+ "panels": {
+  "p1": 2.404018386191763,
+  "p2": 2.024499036662922,
+  "diff": 0.3795193495288408,
+  "diff_ci": [
+   0.3750744155034452,
+   0.3839642835542364
+  ],
+  "ratio": 1.1877298950792958,
+  "ratio_sd": 0.02520136274367028,
+  "r_cross": -0.006164205117678775,
+  "v1": 8.000696152472663,
+  "i1": 300.4748365709355,
+  "v2": 8.100110561296148,
+  "i2": 249.93281463366247
+ },
+ "consistency": {
+  "cons": {
+   "Panel 1": {
+    "mean V": 8.0007,
+    "CV of V (%)": 1.25338,
+    "mean I (A)": 0.30047,
+    "CV of I (%)": 10.03098,
+    "share of var(ln P) from I (%)": 98.48014,
+    "from V (%)": 1.50102,
+    "from V-I covariance (%)": 0.01884,
+    "corr(V, I)": 0.00199,
+    "skew I": 0.01535,
+    "excess kurtosis I": -0.00459,
+    "Lilliefors p, I": 0.60496,
+    "Lilliefors p, V": 0.79961
+   },
+   "Panel 2": {
+    "mean V": 8.10011,
+    "CV of V (%)": 1.2299,
+    "mean I (A)": 0.24993,
+    "CV of I (%)": 9.98109,
+    "share of var(ln P) from I (%)": 98.1965,
+    "from V (%)": 1.45173,
+    "from V-I covariance (%)": 0.35177,
+    "corr(V, I)": 0.01508,
+    "skew I": -0.00589,
+    "excess kurtosis I": 0.06321,
+    "Lilliefors p, I": 0.69425,
+    "Lilliefors p, V": 0.9502
+   }
+  },
+  "clip": {
+   "Panel 1 current (mA)": {
+    "n": 19443,
+    "readings equal to the maximum": 1,
+    "distinct values": 19443,
+    "|z| > 4 (observed)": 0,
+    "|z| > 4 (expected if Gaussian)": 1.23,
+    "max z": 3.7962,
+    "min z": -3.7807
+   },
+   "Panel 2 current (mA)": {
+    "n": 19443,
+    "readings equal to the maximum": 1,
+    "distinct values": 19442,
+    "|z| > 4 (observed)": 2,
+    "|z| > 4 (expected if Gaussian)": 1.23,
+    "max z": 3.7931,
+    "min z": -4.4207
+   },
+   "Panel 1 voltage (mV)": {
+    "n": 19443,
+    "readings equal to the maximum": 1,
+    "distinct values": 19443,
+    "|z| > 4 (observed)": 1,
+    "|z| > 4 (expected if Gaussian)": 1.23,
+    "max z": 4.4597,
+    "min z": -3.8329
+   },
+   "Panel 2 voltage (mV)": {
+    "n": 19443,
+    "readings equal to the maximum": 1,
+    "distinct values": 19443,
+    "|z| > 4 (observed)": 1,
+    "|z| > 4 (expected if Gaussian)": 1.23,
+    "max z": 3.678,
+    "min z": -4.0156
+   },
+   "Total power (W)": {
+    "n": 19443,
+    "readings equal to the maximum": 1,
+    "distinct values": 19443,
+    "|z| > 4 (observed)": 1,
+    "|z| > 4 (expected if Gaussian)": 1.23,
+    "max z": 4.0184,
+    "min z": -3.6963
+   }
+  },
+  "off_v_mean": 50.07168174053569,
+  "off_v_sd": 4.983658938148688
+ },
+ "storm_orbit": {
+  "Panel 1 power (W)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": 0.00129,
+   "ci_lo": -0.014035,
+   "ci_hi": 0.016615,
+   "pct_diff": 0.05366,
+   "welch_p": 0.865124,
+   "mannwhitney_p": 0.871891,
+   "perm_p": 0.849115,
+   "cohen_d": 0.036732,
+   "d_lo": -0.328657,
+   "d_hi": 0.40212,
+   "sesoi": 0.024039,
+   "tost_p": 0.002416,
+   "mde_80": 0.021113,
+   "mde_pct": 0.878277
+  },
+  "Panel 2 power (W)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": -0.001408,
+   "ci_lo": -0.012202,
+   "ci_hi": 0.009385,
+   "pct_diff": -0.069569,
+   "welch_p": 0.792665,
+   "mannwhitney_p": 0.740288,
+   "perm_p": 0.790321,
+   "cohen_d": -0.04758,
+   "d_lo": -0.412974,
+   "d_hi": 0.317813,
+   "sesoi": 0.020246,
+   "tost_p": 0.00057,
+   "mde_80": 0.014899,
+   "mde_pct": 0.735888
+  },
+  "Total power (W)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": -0.000119,
+   "ci_lo": -0.016271,
+   "ci_hi": 0.016034,
+   "pct_diff": -0.002677,
+   "welch_p": 0.988201,
+   "mannwhitney_p": 0.972605,
+   "perm_p": 0.989901,
+   "cohen_d": -0.002647,
+   "d_lo": -0.368027,
+   "d_hi": 0.362733,
+   "sesoi": 0.044285,
+   "tost_p": 1e-06,
+   "mde_80": 0.022299,
+   "mde_pct": 0.503535
+  },
+  "Panel 1 voltage (V)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": 0.005136,
+   "ci_lo": 0.000582,
+   "ci_hi": 0.00969,
+   "pct_diff": 0.064198,
+   "welch_p": 0.028104,
+   "mannwhitney_p": 0.061156,
+   "perm_p": 0.067893,
+   "cohen_d": 0.339845,
+   "d_lo": -0.026237,
+   "d_hi": 0.705927,
+   "sesoi": 0.080003,
+   "tost_p": 0.0,
+   "mde_80": 0.006304,
+   "mde_pct": 0.078802
+  },
+  "Panel 1 current (A)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": -2.8e-05,
+   "ci_lo": -0.001864,
+   "ci_hi": 0.001808,
+   "pct_diff": -0.009181,
+   "welch_p": 0.975811,
+   "mannwhitney_p": 0.98094,
+   "perm_p": 0.973903,
+   "cohen_d": -0.006404,
+   "d_lo": -0.371785,
+   "d_hi": 0.358976,
+   "sesoi": 0.003005,
+   "tost_p": 0.001157,
+   "mde_80": 0.00253,
+   "mde_pct": 0.842013
+  },
+  "Panel 2 voltage (V)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": -0.000909,
+   "ci_lo": -0.006396,
+   "ci_hi": 0.004578,
+   "pct_diff": -0.011219,
+   "welch_p": 0.738662,
+   "mannwhitney_p": 0.791563,
+   "perm_p": 0.738326,
+   "cohen_d": -0.062842,
+   "d_lo": -0.428246,
+   "d_hi": 0.302562,
+   "sesoi": 0.081002,
+   "tost_p": 0.0,
+   "mde_80": 0.007571,
+   "mde_pct": 0.093463
+  },
+  "Panel 2 current (A)": {
+   "n_storm": 31.0,
+   "n_other": 401.0,
+   "diff": -0.000152,
+   "ci_lo": -0.001481,
+   "ci_hi": 0.001178,
+   "pct_diff": -0.06069,
+   "welch_p": 0.818236,
+   "mannwhitney_p": 0.784669,
+   "perm_p": 0.818318,
+   "cohen_d": -0.0417,
+   "d_lo": -0.407091,
+   "d_hi": 0.323691,
+   "sesoi": 0.002499,
+   "tost_p": 0.000508,
+   "mde_80": 0.001835,
+   "mde_pct": 0.734345
+  }
+ },
+ "grad": {
+  "table": {
+   "<= -250 (extreme)": {
+    "n": 14,
+    "mean_total_W": 4.42818,
+    "sd": 0.04886,
+    "sem": 0.01306
+   },
+   "-250 to -100": {
+    "n": 24,
+    "mean_total_W": 4.42934,
+    "sd": 0.04369,
+    "sem": 0.00892
+   },
+   "-100 to -50": {
+    "n": 98,
+    "mean_total_W": 4.43239,
+    "sd": 0.04228,
+    "sem": 0.00427
+   },
+   "> -50 (quiet)": {
+    "n": 296,
+    "mean_total_W": 4.42718,
+    "sd": 0.04554,
+    "sem": 0.00265
+   }
+  },
+  "rho": -0.06338760717334839,
+  "p": 0.1885125475198873,
+  "fisher_p": 0.8401422868989131,
+  "dur_p": 0.8304663691738584
+ },
+ "assoc": {
+  "day_all_min_fdr": 0.9734800934233601,
+  "day_act_min_fdr": 0.6300133813409788,
+  "orbit_min_fdr": 0.8862562796957045,
+  "orbit_top": [
+   {
+    "variable": "SYM_D",
+    "rho": -0.0941,
+    "p": 0.0506,
+    "n": 432,
+    "p (BH-FDR)": 0.8863
+   },
+   {
+    "variable": "SYM_H",
+    "rho": -0.0701,
+    "p": 0.1457,
+    "n": 432,
+    "p (BH-FDR)": 0.8863
+   },
+   {
+    "variable": "proton_temp",
+    "rho": -0.0699,
+    "p": 0.1472,
+    "n": 432,
+    "p (BH-FDR)": 0.8863
+   }
+  ],
+  "day_top": [
+   {
+    "variable": "proton_temp",
+    "target": "daily mean, active minutes only",
+    "rho": -0.3523,
+    "p": 0.0715,
+    "n": 27,
+    "p (BH-FDR)": 0.63
+   },
+   {
+    "variable": "sw_temp",
+    "target": "daily mean, active minutes only",
+    "rho": -0.3419,
+    "p": 0.0809,
+    "n": 27,
+    "p (BH-FDR)": 0.63
+   },
+   {
+    "variable": "sw_speed",
+    "target": "daily mean, active minutes only",
+    "rho": -0.3284,
+    "p": 0.0944,
+    "n": 27,
+    "p (BH-FDR)": 0.63
+   }
+  ]
+ },
+ "ccf": {
+  "SYM_H": {
+   "Best lag (min)": -355.0,
+   "r at best lag": 0.01048,
+   "r at lag 0": -0.00042,
+   "95th pct of max|r| under null": 0.03415,
+   "p (max statistic)": 0.90698
+  },
+  "AE": {
+   "Best lag (min)": -350.0,
+   "r at best lag": -0.02265,
+   "r at lag 0": 0.00505,
+   "95th pct of max|r| under null": 0.04612,
+   "p (max statistic)": 0.85382
+  },
+  "Solar-wind speed": {
+   "Best lag (min)": -320.0,
+   "r at best lag": -0.0203,
+   "r at lag 0": -0.01362,
+   "95th pct of max|r| under null": 0.04832,
+   "p (max statistic)": 0.22591
+  },
+  "Solar-wind density": {
+   "Best lag (min)": 130.0,
+   "r at best lag": 0.02936,
+   "r at lag 0": 0.00891,
+   "95th pct of max|r| under null": 0.05246,
+   "p (max statistic)": 0.61462
+  },
+  "Bz (IMF)": {
+   "Best lag (min)": -205.0,
+   "r at best lag": 0.03895,
+   "r at lag 0": 0.00291,
+   "95th pct of max|r| under null": 0.04899,
+   "p (max statistic)": 0.2392
+  },
+  "log P1 flux": {
+   "Best lag (min)": 130.0,
+   "r at best lag": 0.01096,
+   "r at lag 0": 0.00739,
+   "95th pct of max|r| under null": 0.0313,
+   "p (max statistic)": 0.86047
+  },
+  "log P10 flux": {
+   "Best lag (min)": -230.0,
+   "r at best lag": -0.00662,
+   "r at lag 0": 0.0026,
+   "95th pct of max|r| under null": 0.03604,
+   "p (max statistic)": 0.97342
+  },
+  "log P5 flux": {
+   "Best lag (min)": -30.0,
+   "r at best lag": 0.00556,
+   "r at lag 0": 0.00317,
+   "95th pct of max|r| under null": 0.03567,
+   "p (max statistic)": 1.0
+  }
+ },
+ "ccf_n": 3587,
+ "sensitivity": [
+  {
+   "Variant": "main analysis (row-implied grid, SYM_H <= -100 window)",
+   "window start": "05-10 18:55",
+   "window end": "05-12 17:20",
+   "storm orbits": 31,
+   "diff total power (mW)": -0.1185,
+   "CI low (mW)": -16.2709,
+   "CI high (mW)": 16.0338,
+   "Welch p": 0.9882,
+   "SYM_H lag analysis: max |r| (p)": "0.010 (p = 0.91)"
+  },
+  {
+   "Variant": "naive timestamps: window found in the shifted SYM_H",
+   "window start": "05-10 19:10",
+   "window end": "05-12 17:35",
+   "storm orbits": 31,
+   "diff total power (mW)": -0.1185,
+   "CI low (mW)": -16.2709,
+   "CI high (mW)": 16.0338,
+   "Welch p": 0.9882,
+   "SYM_H lag analysis: max |r| (p)": "0.008 (p = 0.96)"
+  },
+  {
+   "Variant": "earlier notebook's window (18:45 10 May - 10:05 13 May)",
+   "window start": "05-10 18:45",
+   "window end": "05-13 10:05",
+   "storm orbits": 42,
+   "diff total power (mW)": 0.0064,
+   "CI low (mW)": -13.655,
+   "CI high (mW)": 13.6678,
+   "Welch p": 0.9993,
+   "SYM_H lag analysis: max |r| (p)": "same data as row 1"
+  }
+ ],
+ "decisions": [
+  {
+   "index": 1,
+   "Area": "Data cleaning",
+   "Decision": "Set the sentinel codes -100000, -999.9 and -1000 to NaN; drop E_8 and E4_0 (100% sentinel).",
+   "Evidence": "16,156 sentinel cells in the raw sheet; two electron channels contain no real value (2.2).",
+   "Alternatives rejected": "Keep as numbers (would create fake extremes); impute with the median before inspection (hides the problem).",
+   "Known limitation": "Fluxes lost for 7 bins and densities for 37 bins at the end of the fill rule."
+  },
+  {
+   "index": 2,
+   "Area": "Data integration",
+   "Decision": "Join the particle block on its own timestamps and the geomagnetic / solar-wind block on the row-implied 5-minute grid.",
+   "Evidence": "Only 7,773 of 8,641 rows carry a timestamp; the stamped block runs 10-15 min ahead of the grid after three missing slots; event timing is consistent only with this reading (2.2, fig. 3).",
+   "Alternatives rejected": "Apply the timestamp column to every column (shifts the second block by up to 15 min for 98% of rows).",
+   "Known limitation": "The reading rests on the block structure and on event timing; the handover file used originally was not available to compare (7.6 shows the results do not depend on it)."
+  },
+  {
+   "index": 3,
+   "Area": "Resolution",
+   "Decision": "Aggregate 1-minute telemetry to 5-minute means aligned to the weather grid; drop the incomplete last bin.",
+   "Evidence": "Weather is 5-minute; upsampling it to 1 minute adds rows, not information (3).",
+   "Alternatives rejected": "Upsample weather to 1 minute; use the raw 1-minute series for modelling.",
+   "Known limitation": "Transition bins mix on and off states and carry most of the error (5.6)."
+  },
+  {
+   "index": 4,
+   "Area": "Missing values",
+   "Decision": "Carry the last past value forward for up to 15 min; leave the rest for train-fitted median imputation.",
+   "Evidence": "Gaps are short (3 slots) or isolated; causal fill uses no future values (3).",
+   "Alternatives rejected": "Linear interpolation (uses the next value, i.e. leakage); dropping rows (breaks the regular grid).",
+   "Known limitation": "37 bins of proton density/temperature remain imputed."
+  },
+  {
+   "index": 5,
+   "Area": "Scaling",
+   "Decision": "log10 for heavy-tailed fluxes, densities, temperatures and AE-type indices; standardisation only inside the ridge pipeline.",
+   "Evidence": "Skewness 3-19 for these variables (3.2).",
+   "Alternatives rejected": "Min-max scaling on the full data (leaks test statistics); no transform.",
+   "Known limitation": "None for tree models; a modelling convenience for ridge."
+  },
+  {
+   "index": 6,
+   "Area": "Feature design",
+   "Decision": "Encode the 90-minute phase directly (integer phase and Fourier harmonics) rather than only the 24-hour clock.",
+   "Evidence": "Periodogram peak at 90.0 min; 1440 = 16 x 90 so the 24-hour terms add nothing (2.1, 4.4 set J).",
+   "Alternatives rejected": "24-hour sine/cosine only (as in the earlier notebook); one-hot of the 288 slots.",
+   "Known limitation": "Assumes the schedule stays phase-locked to UTC."
+  },
+  {
+   "index": 7,
+   "Area": "Feature selection",
+   "Decision": "Keep set B (orbit + AR) for the advanced models; report orbit-only (A) and with-weather (F) next to it.",
+   "Evidence": "CV: A best, B worse by 0.011 W, F no better than B; the one-s.e. rule picks A, but a tree on A is the profile itself (4.4).",
+   "Alternatives rejected": "In-fold top-10 MI and medoid pruning: same error as the full set, so no gain from selection.",
+   "Known limitation": "The rule favours the one-feature set; B is kept for the research question, not for accuracy."
+  },
+  {
+   "index": 8,
+   "Area": "Weather features",
+   "Decision": "Keep them as a separate, explicitly compared variant; do not include in the default model.",
+   "Evidence": "Best weather MI 0.040 is inside the circular-shift null (95th pct 0.048); C6/C7: no gain (4.3, 6.1).",
+   "Alternatives rejected": "Select the 'best' weather variables (nothing exceeds noise).",
+   "Known limitation": "A weather effect smaller than what 22 days of training can resolve cannot be excluded."
+  },
+  {
+   "index": 9,
+   "Area": "Reference solution",
+   "Decision": "Orbit-phase profile: mean power of each of the 18 five-minute phases over the training period.",
+   "Evidence": "Tied for best test error with every advanced model; 18 numbers; trivial to run on board (5.3, 6.1).",
+   "Alternatives rejected": "Time-of-day profile with 288 slots (same information, 16x the parameters; test RMSE 0.1713 vs 0.1669).",
+   "Known limitation": "Fails if the duty cycle or phase changes; no ability to adapt."
+  },
+  {
+   "index": 10,
+   "Area": "Advanced models",
+   "Decision": "Ridge, random forest and gradient boosting, each with and without weather, with CV-tuned hyper-parameters.",
+   "Evidence": "Different inductive biases (linear/Fourier, bagged trees, boosted trees); same features, same rows (5.1-5.3).",
+   "Alternatives rejected": "LSTM/GRU/Transformer, SARIMA, HMM: not run. Data size (6,100 rows), signal type (deterministic cycle + white noise), onboard cost.",
+   "Known limitation": "Alternatives were rejected on argument, not on experiment."
+  },
+  {
+   "index": 11,
+   "Area": "Evaluation strategy",
+   "Decision": "Chronological 80/20 split, expanding-window CV for choices, rolling-origin folds and a pre-storm hold-out for robustness.",
+   "Evidence": "Time order matters; the storm lies in the training period so the test period is quiet (4.1, 5.7, 6.4).",
+   "Alternatives rejected": "Random k-fold (leakage through neighbouring bins).",
+   "Known limitation": "One spacecraft, one month: variability across missions is not estimated."
+  },
+  {
+   "index": 12,
+   "Area": "Leakage prevention",
+   "Decision": "All lag/rolling/weather features are shifted by at least the horizon; profile tables, imputers and scalers are fitted on training rows; `sunlit_frac` is never a feature; features of horizon h use only bins <= t-h.",
+   "Evidence": "Feature construction (4.2); fair-comparison rules (5.2).",
+   "Alternatives rejected": "The earlier setup used concurrent weather (kept only for continuity and labelled non-causal).",
+   "Known limitation": "The clock features assume the future schedule is known."
+  },
+  {
+   "index": 13,
+   "Area": "Metrics",
+   "Decision": "MAE, RMSE, R2, 95th-percentile absolute error, per-orbit energy error, and the ratio to a noise floor.",
+   "Evidence": "RMSE alone hides the transition errors; energy error is the quantity operators plan with (5.4).",
+   "Alternatives rejected": "MAPE (undefined at zero power).",
+   "Known limitation": "Energy error rewards models whose timing errors cancel; persistence excluded for that reason."
+  },
+  {
+   "index": 14,
+   "Area": "Statistical testing",
+   "Decision": "Orbit-block bootstrap CI + Wilcoxon on per-orbit differences + Diebold-Mariano, Holm correction, practical margin 0.01 W.",
+   "Evidence": "Bins are dependent in a way organised by the orbit; 86 orbits are the approximately independent units (6.1).",
+   "Alternatives rejected": "Paired t-test on 1,555 bins (inflated significance); significance without a practical margin.",
+   "Known limitation": "Orbits assumed exchangeable; only 5 days; margin is a judgement."
+  },
+  {
+   "index": 15,
+   "Area": "Bonus analysis unit",
+   "Decision": "Orbit (active-state mean) and day, never the 1-minute reading; zero-power minutes excluded.",
+   "Evidence": "Including zeros turns every comparison into a count of active minutes; 1-minute readings are not independent of their orbit (7).",
+   "Alternatives rejected": "Whole-day means including zeros (kept only for continuity with the earlier notebook).",
+   "Known limitation": "432 orbits, 31 inside the storm."
+  },
+  {
+   "index": 16,
+   "Area": "Lag analysis",
+   "Decision": "Cross-correlate active-state residuals with 8 weather variables over +/-6 h; judge the maximum against a circular-shift null.",
+   "Evidence": "Searching 145 lags inflates the maximum; the null reproduces the search (7.5).",
+   "Alternatives rejected": "Report the best-lag correlation as if it were a single test.",
+   "Known limitation": "Does not cover delays beyond 6 h."
+  },
+  {
+   "index": 17,
+   "Area": "Interpretation",
+   "Decision": "Treat the 90-min cycle as 'consistent with eclipse'; call the on-state noise 'consistent with a regulated or emulated source' and label both hypotheses.",
+   "Evidence": "The files contain no orbit, attitude, temperature or eclipse flag (2.1, 7.2).",
+   "Alternatives rejected": "Assert eclipse and real-array physics.",
+   "Known limitation": "Cannot establish the physical origin."
+  }
+ ],
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "matplotlib": "3.11.2",
+  "seed": 42
+ },
+ "oracle": {
+  "MAE": 0.056996820269755465,
+  "RMSE": 0.09925082456093953,
+  "R2": 0.9978889459843742,
+  "P95_abs_err": 0.23258894229210483
+ }
+}

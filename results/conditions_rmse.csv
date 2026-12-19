@@ -1,0 +1,66 @@
+Dimension,Level,n,Model,MAE,RMSE
+Orbit state,active,2296,Orbit-phase profile,0.1332322945521336,0.18325844986998938
+Orbit state,active,2296,Gradient boosting (orbit + AR),0.13391040916220312,0.18352850276358207
+Orbit state,active,2296,Gradient boosting (orbit + AR + weather),0.13575555273249712,0.18773792936957925
+Orbit state,active,2296,"Gradient boosting, weather only",2.3782346643622767,2.5041561554639453
+Orbit state,active,2296,Persistence,0.38136899110705574,0.9072535451146434
+Orbit state,transition,387,Orbit-phase profile,0.26800057408935396,0.2848038355201899
+Orbit state,transition,387,Gradient boosting (orbit + AR),0.2690026966865755,0.305606391248146
+Orbit state,transition,387,Gradient boosting (orbit + AR + weather),0.26778652039377077,0.3033087941952085
+Orbit state,transition,387,"Gradient boosting, weather only",1.3605577451246715,1.5548235534226447
+Orbit state,transition,387,Persistence,3.554462501962274,3.557271568795311
+Orbit state,zero-power,2296,Orbit-phase profile,0.021433808096372825,0.11411500941950263
+Orbit state,zero-power,2296,Gradient boosting (orbit + AR),0.0346922734486901,0.11246832806405632
+Orbit state,zero-power,2296,Gradient boosting (orbit + AR + weather),0.03549525780216437,0.11538701784701617
+Orbit state,zero-power,2296,"Gradient boosting, weather only",2.087129829723715,2.2259240380284684
+Orbit state,zero-power,2296,Persistence,0.23268201724242166,0.8752096920406975
+Geomagnetic condition,"disturbed, outside storm window (-100 < SYM_H <= -50)",1348,Orbit-phase profile,0.09267534754883185,0.1658250517994378
+Geomagnetic condition,"disturbed, outside storm window (-100 < SYM_H <= -50)",1348,Gradient boosting (orbit + AR),0.10048213612370416,0.17161911185347672
+Geomagnetic condition,"disturbed, outside storm window (-100 < SYM_H <= -50)",1348,Gradient boosting (orbit + AR + weather),0.10145813787321885,0.17288383415759934
+Geomagnetic condition,"disturbed, outside storm window (-100 < SYM_H <= -50)",1348,"Gradient boosting, weather only",2.176183404415657,2.337111539366816
+Geomagnetic condition,"disturbed, outside storm window (-100 < SYM_H <= -50)",1348,Persistence,0.5654245748127595,1.315198212160976
+Geomagnetic condition,quiet (SYM_H > -50),3073,Orbit-phase profile,0.09165522338153119,0.1664903468528346
+Geomagnetic condition,quiet (SYM_H > -50),3073,Gradient boosting (orbit + AR),0.09743738213212888,0.1671296165368763
+Geomagnetic condition,quiet (SYM_H > -50),3073,Gradient boosting (orbit + AR + weather),0.09834873786224474,0.17026708140882335
+Geomagnetic condition,quiet (SYM_H > -50),3073,"Gradient boosting, weather only",2.1689213649352355,2.3104481157475814
+Geomagnetic condition,quiet (SYM_H > -50),3073,Persistence,0.5571262282646925,1.3062102978821306
+Geomagnetic condition,storm window (SYM_H <= -100 main phase),558,Orbit-phase profile,0.09363212169584229,0.17012604677795415
+Geomagnetic condition,storm window (SYM_H <= -100 main phase),558,Gradient boosting (orbit + AR),0.10096919015328026,0.1744580651606932
+Geomagnetic condition,storm window (SYM_H <= -100 main phase),558,Gradient boosting (orbit + AR + weather),0.1036451668032168,0.17818527503834075
+Geomagnetic condition,storm window (SYM_H <= -100 main phase),558,"Gradient boosting, weather only",2.1154518677175624,2.2962873131078476
+Geomagnetic condition,storm window (SYM_H <= -100 main phase),558,Persistence,0.5577004966394264,1.3191030468831635
+Solar-wind speed,fast (>550),1056,Orbit-phase profile,0.09268097442031817,0.16703633892554626
+Solar-wind speed,fast (>550),1056,Gradient boosting (orbit + AR),0.09919655649589128,0.17003064682124652
+Solar-wind speed,fast (>550),1056,Gradient boosting (orbit + AR + weather),0.10126048743389589,0.17283351845037115
+Solar-wind speed,fast (>550),1056,"Gradient boosting, weather only",2.139539038932754,2.3135417042081765
+Solar-wind speed,fast (>550),1056,Persistence,0.5639459211960227,1.3213206025861808
+Solar-wind speed,moderate (400-550),1471,Orbit-phase profile,0.09271517233176796,0.16743452883413124
+Solar-wind speed,moderate (400-550),1471,Gradient boosting (orbit + AR),0.10095998583753134,0.17384710023158342
+Solar-wind speed,moderate (400-550),1471,Gradient boosting (orbit + AR + weather),0.10175760254543942,0.17564319901108547
+Solar-wind speed,moderate (400-550),1471,"Gradient boosting, weather only",2.170136796011314,2.329877884351766
+Solar-wind speed,moderate (400-550),1471,Persistence,0.5666522509952413,1.319096106440676
+Solar-wind speed,slow (<400 km/s),2452,Orbit-phase profile,0.09158828155206526,0.16615783804732692
+Solar-wind speed,slow (<400 km/s),2452,Gradient boosting (orbit + AR),0.09704408648680499,0.16595993402889322
+Solar-wind speed,slow (<400 km/s),2452,Gradient boosting (orbit + AR + weather),0.09796441121755164,0.16916723015144544
+Solar-wind speed,slow (<400 km/s),2452,"Gradient boosting, weather only",2.172670584722289,2.3089393819499375
+Solar-wind speed,slow (<400 km/s),2452,Persistence,0.5531671082515497,1.2997873921158405
+Particle flux,P10 < 10,3556,Orbit-phase profile,0.09236949654995162,0.16681088470217686
+Particle flux,P10 < 10,3556,Gradient boosting (orbit + AR),0.0985695123739215,0.1687955959388034
+Particle flux,P10 < 10,3556,Gradient boosting (orbit + AR + weather),0.09909209293253489,0.17070526449499354
+Particle flux,P10 < 10,3556,"Gradient boosting, weather only",2.1729958169069206,2.308380823258549
+Particle flux,P10 < 10,3556,Persistence,0.5598306384183915,1.3087777035245804
+Particle flux,P10 >= 10 (elevated particle flux),1423,Orbit-phase profile,0.091611851104654,0.166500828411118
+Particle flux,P10 >= 10 (elevated particle flux),1423,Gradient boosting (orbit + AR),0.09887745389364072,0.17016481255593902
+Particle flux,P10 >= 10 (elevated particle flux),1423,Gradient boosting (orbit + AR + weather),0.10151353612921853,0.17478575310576816
+Particle flux,P10 >= 10 (elevated particle flux),1423,"Gradient boosting, weather only",2.1446518628697646,2.335345715516402
+Particle flux,P10 >= 10 (elevated particle flux),1423,Persistence,0.5584542187027407,1.3133925082252456
+Auroral activity,AE < 500 nT,3975,Orbit-phase profile,0.09184329851728536,0.16571589026264283
+Auroral activity,AE < 500 nT,3975,Gradient boosting (orbit + AR),0.0978963255656733,0.16735816108245655
+Auroral activity,AE < 500 nT,3975,Gradient boosting (orbit + AR + weather),0.0990018384721586,0.1706102197792445
+Auroral activity,AE < 500 nT,3975,"Gradient boosting, weather only",2.171962250736842,2.3175391928759246
+Auroral activity,AE < 500 nT,3975,Persistence,0.5590986330512201,1.3060259076612637
+Auroral activity,AE >= 500 nT (active),1004,Orbit-phase profile,0.09337896638181407,0.17064872487081448
+Auroral activity,AE >= 500 nT (active),1004,Gradient boosting (orbit + AR),0.1016712238732711,0.17624646135657138
+Auroral activity,AE >= 500 nT (active),1004,Gradient boosting (orbit + AR + weather),0.10288141080990203,0.17682431066543278
+Auroral activity,AE >= 500 nT (active),1004,"Gradient boosting, weather only",2.1369151186312108,2.3104898377898975
+Auroral activity,AE >= 500 nT (active),1004,Persistence,0.5607779253498008,1.326098678040377

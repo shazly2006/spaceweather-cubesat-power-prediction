@@ -1,0 +1,4 @@
+Variant,window start,window end,storm orbits,diff total power (mW),CI low (mW),CI high (mW),Welch p,SYM_H lag analysis: max |r| (p)
+"main analysis (row-implied grid, SYM_H <= -100 window)",05-10 18:55,05-12 17:20,31,-0.1185392829352594,-16.270856569154272,16.033778003283754,0.9882013372544903,0.010 (p = 0.91)
+naive timestamps: window found in the shifted SYM_H,05-10 19:10,05-12 17:35,31,-0.1185392829352594,-16.270856569154272,16.033778003283754,0.9882013372544903,0.008 (p = 0.96)
+earlier notebook's window (18:45 10 May - 10:05 13 May),05-10 18:45,05-13 10:05,42,0.00638778636652404,-13.655009422374393,13.667784995107441,0.9992549539508733,same data as row 1
