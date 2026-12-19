@@ -51,70 +51,70 @@
    "n_features": 1.0,
    "rmse_mean": 0.16633,
    "rmse_sd": 0.00255,
-   "seconds": 0.51919,
+   "seconds": 0.65662,
    "rmse_se": 0.00114
   },
   "B  orbit + AR (lags, rolling)": {
    "n_features": 11.0,
    "rmse_mean": 0.1771,
    "rmse_sd": 0.00275,
-   "seconds": 0.74184,
+   "seconds": 0.87914,
    "rmse_se": 0.00123
   },
   "C  AR only (no clock)": {
    "n_features": 10.0,
    "rmse_mean": 0.18517,
    "rmse_sd": 0.00275,
-   "seconds": 0.75066,
+   "seconds": 1.21642,
    "rmse_se": 0.00123
   },
   "D  weather only (22 + rolling)": {
    "n_features": 29.0,
    "rmse_mean": 2.27316,
    "rmse_sd": 0.07659,
-   "seconds": 1.02804,
+   "seconds": 1.54169,
    "rmse_se": 0.03425
   },
   "E  orbit + weather (all)": {
    "n_features": 30.0,
    "rmse_mean": 0.17836,
    "rmse_sd": 0.00623,
-   "seconds": 1.00165,
+   "seconds": 1.14943,
    "rmse_se": 0.00278
   },
   "F  orbit + AR + weather (all)": {
    "n_features": 40.0,
    "rmse_mean": 0.17662,
    "rmse_sd": 0.00356,
-   "seconds": 1.11289,
+   "seconds": 1.12745,
    "rmse_se": 0.00159
   },
   "G  orbit + AR + weather pruned (|rho|<0.9)": {
    "n_features": 28.0,
    "rmse_mean": 0.17941,
    "rmse_sd": 0.00348,
-   "seconds": 1.02314,
+   "seconds": 1.00938,
    "rmse_se": 0.00156
   },
   "H  F with in-fold top-10 MI": {
    "n_features": 10.0,
    "rmse_mean": 0.17618,
    "rmse_sd": 0.00274,
-   "seconds": 3.33547,
+   "seconds": 3.06801,
    "rmse_se": 0.00122
   },
   "I  F with in-fold medoid pruning": {
    "n_features": 32.8,
    "rmse_mean": 0.17666,
    "rmse_sd": 0.00319,
-   "seconds": 1.22343,
+   "seconds": 1.36189,
    "rmse_se": 0.00143
   },
   "J  orbit + daily + AR (original-style clock)": {
    "n_features": 13.0,
    "rmse_mean": 0.17757,
    "rmse_sd": 0.00185,
-   "seconds": 0.71908,
+   "seconds": 0.81629,
    "rmse_se": 0.00083
   }
  },
@@ -127,20 +127,20 @@
    "comparisons or multiply-adds / prediction (upper bound)": 1
   },
   "Ridge (Fourier + AR)": {
-   "train (s)": 0.0145,
-   "predict 1 row (ms)": 1.0331,
+   "train (s)": 0.0158,
+   "predict 1 row (ms)": 0.7314,
    "size (KB)": 2.5498,
    "comparisons or multiply-adds / prediction (upper bound)": 28
   },
   "Random forest (100 trees)": {
-   "train (s)": 1.5158,
-   "predict 1 row (ms)": 6.1195,
+   "train (s)": 1.5292,
+   "predict 1 row (ms)": 6.1055,
    "size (KB)": 2334.584,
    "comparisons or multiply-adds / prediction (upper bound)": 1200
   },
   "HistGradientBoosting (150 it.)": {
-   "train (s)": 0.1391,
-   "predict 1 row (ms)": 1.6601,
+   "train (s)": 0.1307,
+   "predict 1 row (ms)": 1.8558,
    "size (KB)": 275.6553,
    "comparisons or multiply-adds / prediction (upper bound)": 1178
   }
